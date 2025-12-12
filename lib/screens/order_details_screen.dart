@@ -193,7 +193,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           _buildInfoRow(Icons.phone, 'Phone', order!.phoneNumber),
           SizedBox(height: 8),
           _buildInfoRow(Icons.local_shipping, 'Delivery Type', order!.deliveryType),
-          if (order!.address != null) ..[
+          if (order!.address != null) ...[
             SizedBox(height: 8),
             _buildInfoRow(Icons.location_on, 'Address', order!.address!),
           ],
@@ -230,7 +230,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           SizedBox(height: 16),
           _buildInfoRow(Icons.receipt, 'Order Number', order!.orderNumber),
           SizedBox(height: 8),
-          _buildInfoRow(Icons.attach_money, 'Order Value', '$${order!.orderValue.toStringAsFixed(2)}'),
+          _buildInfoRow(Icons.attach_money, 'Order Value', '${order!.orderValue.toStringAsFixed(2)}'),
           SizedBox(height: 8),
           _buildInfoRow(Icons.calendar_today, 'Delivery Date', DateFormat('MMM dd, yyyy').format(order!.deliveryDate)),
           SizedBox(height: 8),

@@ -142,7 +142,7 @@ class OrderCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (order.videoPath != null) ..[
+                if (order.videoPath != null) ...[
                   SizedBox(height: 8),
                   Row(
                     children: [

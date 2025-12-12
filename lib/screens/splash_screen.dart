@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../utils/constants.dart';
+import '../controllers/auth_controller.dart';
+import 'login_screen.dart';
 import 'dashboard_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,11 +15,17 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
+  
+  final AuthController _authController = Get.find<AuthController>();
 
   @override
   void initState() {
     super.initState();
-    
+    _initializeAnimations();
+    _checkAuthAndNavigate();
+  }
+  
+  void _initializeAnimations() {
     _animationController = AnimationController(
       duration: Duration(milliseconds: 2000),
       vsync: this,
@@ -28,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen>
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _animationController,
-      curve: Curves.easeInOut,
+      curve: Interval(0.0, 0.6, curve: Curves.easeIn),
     ));
     
     _scaleAnimation = Tween<double>(
@@ -36,16 +44,22 @@ class _SplashScreenState extends State<SplashScreen>
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _animationController,
-      curve: Curves.elasticOut,
+      curve: Interval(0.0, 0.6, curve: Curves.elasticOut),
     ));
     
-    _startAnimation();
+    _animationController.forward();
   }
-
-  void _startAnimation() async {
-    await _animationController.forward();
-    await Future.delayed(Duration(milliseconds: 1000));
-    Get.off(() => DashboardScreen());
+  
+  Future<void> _checkAuthAndNavigate() async {
+    // Wait for animation to complete
+    await Future.delayed(Duration(milliseconds: 2500));
+    
+    // Check if user is authenticated
+    if (_authController.isAuthenticated.value) {
+      Get.offAll(() => DashboardScreen());
+    } else {
+      Get.offAll(() => LoginScreen());
+    }
   }
 
   @override
@@ -57,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.primary,
       body: Center(
         child: AnimatedBuilder(
           animation: _animationController,
@@ -73,54 +87,47 @@ class _SplashScreenState extends State<SplashScreen>
                       width: 120,
                       height: 120,
                       decoration: BoxDecoration(
-                        color: AppColors.primary,
+                        color: Colors.white,
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withOpacity(0.3),
+                            color: Colors.black.withOpacity(0.2),
                             blurRadius: 20,
-                            spreadRadius: 5,
+                            offset: Offset(0, 10),
                           ),
                         ],
                       ),
-                      child: Center(
-                        child: Text(
-                          AppStrings.appName,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 48,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 2,
-                          ),
-                        ),
+                      child: Icon(
+                        Icons.content_cut,
+                        size: 60,
+                        color: AppColors.primary,
                       ),
                     ),
-                    SizedBox(height: 40),
+                    SizedBox(height: 32),
                     Text(
-                      'Tailoring Management',
+                      'VT Tailoring',
                       style: TextStyle(
-                        color: AppColors.dark,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        letterSpacing: 1.2,
                       ),
                     ),
-                    SizedBox(height: 60),
+                    SizedBox(height: 8),
                     Text(
-                      AppStrings.tagline,
+                      'Management System',
                       style: TextStyle(
-                        color: AppColors.secondary,
                         fontSize: 16,
-                        fontWeight: FontWeight.w400,
+                        color: Colors.white.withOpacity(0.9),
                         letterSpacing: 0.5,
                       ),
                     ),
-                    SizedBox(height: 40),
-                    Container(
+                    SizedBox(height: 48),
+                    SizedBox(
                       width: 40,
                       height: 40,
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                         strokeWidth: 3,
                       ),
                     ),

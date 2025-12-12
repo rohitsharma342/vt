@@ -202,7 +202,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
               ),
             ],
           ),
-          if (_selectedDeliveryType == DeliveryType.shipping) ..[
+          if (_selectedDeliveryType == DeliveryType.shipping) ...[
             SizedBox(height: 16),
             TextFormField(
               controller: _addressController,
